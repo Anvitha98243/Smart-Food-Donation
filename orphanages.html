@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Orphanages - Smart Food Donation</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="navbar">
+    <div class="logo">🍲 Food Donation</div>
+    <nav class="nav-links">
+      <a href="index.html">Home</a>
+      <a href="donate.html">Donate</a>
+      <a href="orphanages.html">Orphanages</a>
+      <a href="nearby.html">Nearby</a>
+      <a href="login.html">Login</a>
+      <a href="contact.html">Contact</a>
+    </nav>
+    <button class="hamburger" aria-label="menu">☰</button>
+  </header>
+
+  <section class="orphanages-section">
+    <h2>Nearby Orphanages & Old Age Homes</h2>
+
+    <div class="controls">
+      <button class="btn small" id="find-me">Use My Location</button>
+      <label class="muted">Max distance (km):</label>
+      <input id="max-distance" type="number" min="1" max="50" value="5" style="width:70px;" />
+    </div>
+
+    <div id="orphanage-list" class="orphanage-list"></div>
+  </section>
+
+  <footer>
+    <p>&copy; 2025 Smart Food Donation System</p>
+  </footer>
+
+  <script src="script.js"></script>
+  <script>
+    // Orphanages page: render, and allow geolocation filtering
+    document.addEventListener('DOMContentLoaded', () => {
+      renderFullOrphanageList('orphanage-list');
+      document.getElementById('find-me').addEventListener('click', async () => {
+        const el = document.getElementById('orphanage-list');
+        await filterOrphanagesByLocation(el, parseFloat(document.getElementById('max-distance').value));
+      });
+    });
+  </script>
+</body>
+</html>

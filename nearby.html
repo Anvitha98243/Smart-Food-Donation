@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Nearby Orphanages - Smart Food Donation</title>
+  <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="https://unpkg.com/leaflet/dist/leaflet.css" />
+  <style>
+    /* small map overrides */
+    .map-container { max-width:1100px; margin: 40px auto; padding: 20px; background:#fff; border-radius:12px; box-shadow:0 6px 18px rgba(0,0,0,0.08); text-align:center;}
+    #map { height: 520px; border-radius:10px; margin-top:14px; }
+    .map-legend { display:flex; gap:12px; justify-content:center; margin-top:12px; }
+    .legend-item { display:flex; gap:8px; align-items:center; }
+    .legend-color { width:14px; height:14px; border-radius:4px; }
+  </style>
+</head>
+<body>
+  <header class="navbar">
+    <div class="logo">🍲 Food Donation</div>
+    <nav class="nav-links">
+      <a href="index.html">Home</a>
+      <a href="donate.html">Donate</a>
+      <a href="orphanages.html">Orphanages</a>
+      <a href="nearby.html">Nearby</a>
+      <a href="login.html">Login</a>
+      <a href="contact.html">Contact</a>
+    </nav>
+    <button class="hamburger" aria-label="menu">☰</button>
+  </header>
+
+  <section class="map-container">
+    <h2>Find Nearby Orphanages & Homes</h2>
+    <div class="controls">
+      <button class="btn" id="show-nearby">Show My Nearby Locations</button>
+      <button class="btn outline" id="use-sample">Use Sample Location</button>
+      <select id="radius-select">
+        <option value="3">3 km</option>
+        <option value="5" selected>5 km</option>
+        <option value="10">10 km</option>
+      </select>
+    </div>
+
+    <div id="map"></div>
+
+    <div class="map-legend">
+      <div class="legend-item"><span class="legend-color" style="background:blue"></span><small>You</small></div>
+      <div class="legend-item"><span class="legend-color" style="background:green"></span><small>Orphanage (within radius)</small></div>
+      <div class="legend-item"><span class="legend-color" style="background:gray"></span><small>Orphanage (outside radius)</small></div>
+    </div>
+  </section>
+
+  <footer>
+    <p>&copy; 2025 Smart Food Donation System</p>
+  </footer>
+
+  <script src="https://unpkg.com/leaflet/dist/leaflet.js"></script>
+  <script src="script.js"></script>
+  <script>
+    // Nearby page hooks
+    document.addEventListener('DOMContentLoaded', () => {
+      document.getElementById('show-nearby').addEventListener('click', () => {
+        launchNearbyMap(true);
+      });
+      document.getElementById('use-sample').addEventListener('click', () => {
+        // sample coords (Hyderabad)
+        launchNearbyMap(false, 17.3850, 78.4867);
+      });
+    });
+  </script>
+</body>
+</html>

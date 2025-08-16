@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Smart Food Donation System</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- Navbar -->
+  <header class="navbar">
+    <div class="logo">🍲 Food Donation</div>
+    <nav class="nav-links">
+      <a href="index.html">Home</a>
+      <a href="donate.html">Donate</a>
+      <a href="orphanages.html">Orphanages</a>
+      <a href="nearby.html">Nearby</a>
+      <a href="login.html">Login</a>
+      <a href="contact.html">Contact</a>
+    </nav>
+    <button class="hamburger" aria-label="menu">☰</button>
+  </header>
+
+  <!-- Hero -->
+  <section class="hero">
+    <div class="hero-content">
+      <h1>Share Food, Spread Happiness</h1>
+      <p>Donate your extra food to verified orphanages and old-age homes within 5 km.</p>
+      <a href="donate.html" class="btn">Start Donating</a>
+      <a href="nearby.html" class="btn outline">Find Nearby Homes</a>
+    </div>
+  </section>
+
+  <!-- Features -->
+  <section class="features">
+    <h2>Why Choose Us?</h2>
+    <div class="feature-grid">
+      <div class="feature-box">
+        <h3>🌍 Find Nearby Homes</h3>
+        <p>Locate orphanages and old-age homes within a 5 km radius using your browser location.</p>
+      </div>
+      <div class="feature-box">
+        <h3>🍲 Easy Donation</h3>
+        <p>Simple donation form with pickup or drop options. Track requests from your profile.</p>
+      </div>
+      <div class="feature-box">
+        <h3>📊 Track Donations</h3>
+        <p>View history of donations stored locally (demo) and status updates.</p>
+      </div>
+      <div class="feature-box">
+        <h3>🔒 Secure & Verified</h3>
+        <p>Orphanages in the system are shown as verified for safe donations.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Quick Orphanage Preview -->
+  <section class="preview-section">
+    <h2>Nearby Orphanages (sample)</h2>
+    <div id="preview-list" class="orphanage-list small"></div>
+    <div style="text-align:center; margin-top:16px;">
+      <a href="orphanages.html" class="btn">View All Orphanages</a>
+    </div>
+  </section>
+
+  <footer>
+    <p>&copy; 2025 Smart Food Donation System | Made with ❤️</p>
+  </footer>
+
+  <script src="script.js"></script>
+  <script>
+    // Render a small preview of orphanages on home page
+    document.addEventListener('DOMContentLoaded', () => {
+      renderOrphanagePreview('preview-list', 3);
+    });
+  </script>
+</body>
+</html>

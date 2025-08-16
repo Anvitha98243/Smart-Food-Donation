@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Contact Us - Smart Food Donation</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="navbar">
+    <div class="logo">🍲 Food Donation</div>
+    <nav class="nav-links">
+      <a href="index.html">Home</a>
+      <a href="donate.html">Donate</a>
+      <a href="orphanages.html">Orphanages</a>
+      <a href="nearby.html">Nearby</a>
+      <a href="login.html">Login</a>
+      <a href="contact.html">Contact</a>
+    </nav>
+    <button class="hamburger" aria-label="menu">☰</button>
+  </header>
+
+  <section class="form-section">
+    <h2>Contact Us</h2>
+    <form id="contact-form" class="donate-form" novalidate>
+      <label for="cname">Your Name</label>
+      <input id="cname" type="text" placeholder="Enter your name" required />
+
+      <label for="cemail">Email</label>
+      <input id="cemail" type="email" placeholder="Enter your email" required />
+
+      <label for="cmessage">Message</label>
+      <textarea id="cmessage" rows="5" placeholder="Enter your message" required></textarea>
+
+      <button type="submit" class="btn">Send Message</button>
+    </form>
+    <div id="contact-success" class="card toast" hidden>
+      <strong>Sent!</strong> Thanks — we'll get back to you shortly (demo).
+    </div>
+  </section>
+
+  <footer>
+    <p>&copy; 2025 Smart Food Donation System</p>
+  </footer>
+
+  <script src="script.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      document.getElementById('contact-form').addEventListener('submit', (e) => {
+        e.preventDefault();
+        submitContactForm();
+      });
+    });
+  </script>
+</body>
+</html>

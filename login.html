@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Login - Smart Food Donation</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="navbar">
+    <div class="logo">🍲 Food Donation</div>
+    <nav class="nav-links">
+      <a href="index.html">Home</a>
+      <a href="donate.html">Donate</a>
+      <a href="orphanages.html">Orphanages</a>
+      <a href="nearby.html">Nearby</a>
+      <a href="login.html">Login</a>
+      <a href="contact.html">Contact</a>
+    </nav>
+    <button class="hamburger" aria-label="menu">☰</button>
+  </header>
+
+  <section class="form-section">
+    <h2>Login</h2>
+    <form id="login-form" class="donate-form" novalidate>
+      <label for="email">Email</label>
+      <input id="email" type="email" placeholder="you@example.com" required />
+
+      <label for="password">Password</label>
+      <input id="password" type="password" placeholder="Enter password" required />
+
+      <label for="role">Login As</label>
+      <select id="role">
+        <option value="donor">Donor</option>
+        <option value="orphanage">Orphanage</option>
+        <option value="admin">Admin</option>
+      </select>
+
+      <button type="submit" class="btn">Login</button>
+
+      <p class="muted small">This is a static demo: any credentials will "log you in" locally.</p>
+    </form>
+  </section>
+
+  <footer>
+    <p>&copy; 2025 Smart Food Donation System</p>
+  </footer>
+
+  <script src="script.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      document.getElementById('login-form').addEventListener('submit', (e) => {
+        e.preventDefault();
+        fakeLogin();
+      });
+    });
+  </script>
+</body>
+</html>

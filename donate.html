@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Donate Food - Smart Food Donation</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="navbar">
+    <div class="logo">🍲 Food Donation</div>
+    <nav class="nav-links">
+      <a href="index.html">Home</a>
+      <a href="donate.html">Donate</a>
+      <a href="orphanages.html">Orphanages</a>
+      <a href="nearby.html">Nearby</a>
+      <a href="login.html">Login</a>
+      <a href="contact.html">Contact</a>
+    </nav>
+    <button class="hamburger" aria-label="menu">☰</button>
+  </header>
+
+  <section class="form-section">
+    <h2>Donate Food</h2>
+    <form id="donate-form" class="donate-form" novalidate>
+      <label for="donor-name">Full Name</label>
+      <input id="donor-name" type="text" placeholder="Enter your name" required />
+
+      <label for="donor-phone">Contact Number</label>
+      <input id="donor-phone" type="tel" placeholder="+91 9876543210" required />
+
+      <label for="food-type">Food Type</label>
+      <input id="food-type" type="text" placeholder="e.g. Rice, Chapati, Vegetables" required />
+
+      <label for="quantity">Quantity</label>
+      <input id="quantity" type="text" placeholder="e.g. 10 plates, 5kg" required />
+
+      <label for="pickup">Pickup / Drop</label>
+      <select id="pickup">
+        <option value="pickup">Pickup</option>
+        <option value="drop">Drop</option>
+      </select>
+
+      <label for="target">Donate To (optional)</label>
+      <select id="target">
+        <option value="">Any nearby orphanage</option>
+      </select>
+
+      <div class="form-row">
+        <button type="button" class="btn small" id="auto-locate">Use My Location</button>
+        <div id="loc-status" class="muted"></div>
+      </div>
+
+      <button type="submit" class="btn">Submit Donation</button>
+    </form>
+    <div id="donation-success" class="card toast" hidden>
+      <strong>Thanks!</strong> Your donation has been saved (demo). We will contact you.
+    </div>
+  </section>
+
+  <footer>
+    <p>&copy; 2025 Smart Food Donation System</p>
+  </footer>
+
+  <script src="script.js"></script>
+  <script>
+    // Donate page specific hook: populate orphanage select and attach form handling
+    document.addEventListener('DOMContentLoaded', () => {
+      populateOrphanageSelect('target');
+      document.getElementById('auto-locate').addEventListener('click', () => {
+        useLocationForDonation('loc-status');
+      });
+      document.getElementById('donate-form').addEventListener('submit', (e) => {
+        e.preventDefault();
+        submitDonationForm();
+      });
+    });
+  </script>
+</body>
+</html>
